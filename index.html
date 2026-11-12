@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3B594D">
+  <meta name="description" content="Portfolio of Hoang Nguyen Lan Ha, Logistics Executive specializing in import-export operations, customs declaration, and shipment coordination.">
+  <title>Hoang Nguyen Lan Ha | Logistics Executive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: "#3B594D",
+            forestDark: "#294238",
+            sage: "#E8EFEB",
+            sand: "#D8B978",
+            ink: "#1E2A25",
+            mist: "#F4F6F5"
+          },
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "Inter", "sans-serif"]
+          },
+          boxShadow: {
+            soft: "0 18px 55px rgba(30, 42, 37, 0.08)"
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root { color-scheme: light; }
+    html { scroll-padding-top: 6rem; }
+    body { font-family: "Plus Jakarta Sans", Inter, sans-serif; }
+    .hero-grid {
+      background-image: linear-gradient(rgba(59,89,77,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(59,89,77,.045) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, black 10%, transparent 92%);
+    }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .timeline-line::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 12px;
+      bottom: 0;
+      width: 1px;
+      background: #dce5df;
+    }
+    .portrait-dashes {
+      background-image: radial-gradient(rgba(59,89,77,.22) 1px, transparent 1px);
+      background-size: 12px 12px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-white text-ink antialiased selection:bg-sage selection:text-forest">
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-forest/10 bg-white/90 backdrop-blur-xl">
+    <nav class="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8" aria-label="Main navigation">
+      <a href="#home" class="text-[11px] font-extrabold tracking-[.13em] text-forest sm:text-xs">HOANG NGUYEN LAN HA<span class="text-sand">.</span></a>
+      <div class="hidden items-center gap-7 lg:flex">
+        <a data-i18n="navAbout" href="#about" class="text-xs font-semibold text-slate-600 transition hover:text-forest">About</a>
+        <a data-i18n="navHighlights" href="#highlights" class="text-xs font-semibold text-slate-600 transition hover:text-forest">Highlights</a>
+        <a data-i18n="navExperience" href="#experience" class="text-xs font-semibold text-slate-600 transition hover:text-forest">Experience</a>
+        <a data-i18n="navSkills" href="#skills" class="text-xs font-semibold text-slate-600 transition hover:text-forest">Skills</a>
+        <a data-i18n="navEducation" href="#education" class="text-xs font-semibold text-slate-600 transition hover:text-forest">Education</a>
+        <a data-i18n="navContact" href="#contact" class="text-xs font-semibold text-slate-600 transition hover:text-forest">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="languageToggle" type="button" class="flex items-center gap-1.5 rounded-full border border-forest/15 px-3 py-2 text-[11px] font-bold text-forest transition hover:bg-sage" aria-label="Switch language">
+          <i data-lucide="languages" class="h-3.5 w-3.5"></i><span id="languageLabel">VI</span>
+        </button>
+        <button id="mobileMenuButton" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-full text-forest hover:bg-sage lg:hidden" aria-label="Open navigation menu" aria-expanded="false">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </nav>
+    <div id="mobileMenu" class="hidden border-t border-forest/10 bg-white px-5 py-4 lg:hidden">
+      <div class="mx-auto grid max-w-7xl grid-cols-2 gap-3">
+        <a data-i18n="navAbout" href="#about" class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-sage">About</a>
+        <a data-i18n="navHighlights" href="#highlights" class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-sage">Highlights</a>
+        <a data-i18n="navExperience" href="#experience" class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-sage">Experience</a>
+        <a data-i18n="navSkills" href="#skills" class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-sage">Skills</a>
+        <a data-i18n="navEducation" href="#education" class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-sage">Education</a>
+        <a data-i18n="navContact" href="#contact" class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-sage">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="relative isolate overflow-hidden pt-[72px]">
+      <div class="hero-grid pointer-events-none absolute inset-0 -z-10"></div>
+      <div class="pointer-events-none absolute -right-36 top-20 -z-10 h-[520px] w-[520px] rounded-full bg-sage/70 blur-3xl"></div>
+      <div class="mx-auto grid min-h-[650px] max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 md:grid-cols-[1.08fr_.92fr] md:py-20 lg:gap-16 lg:py-24">
+        <div class="reveal order-2 md:order-1">
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white/80 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[.16em] text-forest sm:text-[11px]">
+            <span class="h-2 w-2 rounded-full bg-sand"></span>
+            <span data-i18n="available">Logistics · Import · Export</span>
+          </div>
+          <p data-i18n="heroEyebrow" class="mb-3 text-xs font-bold uppercase tracking-[.2em] text-slate-500">Logistics Executive</p>
+          <h1 class="max-w-3xl text-[2.65rem] font-extrabold leading-[1.08] tracking-[-.055em] text-ink sm:text-5xl lg:text-[4.25rem]">HOANG NGUYEN<br class="hidden sm:block"> LAN HA<span class="text-forest">.</span></h1>
+          <h2 data-i18n="heroTitle" class="mt-5 max-w-xl text-sm font-bold uppercase leading-relaxed tracking-[.1em] text-forest sm:text-base">LOGISTICS EXECUTIVE | IMPORT – EXPORT OPERATIONS</h2>
+          <p data-i18n="heroIntro" class="mt-5 max-w-xl text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">Managing end-to-end, door-to-door import-export operations—from documentation and customs clearance to shipment coordination and final delivery. Focused on smooth operations, timely delivery, and minimizing additional costs.</p>
+          <div class="mt-8 flex flex-col gap-3 min-[420px]:flex-row">
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 rounded-full bg-forest px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-forest/20 transition hover:-translate-y-0.5 hover:bg-forestDark">
+              <span data-i18n="contactMe">Contact Me</span><i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+            </a>
+            <a href="#experience" class="inline-flex items-center justify-center gap-2 rounded-full border border-forest/20 bg-white px-6 py-3.5 text-sm font-bold text-forest transition hover:-translate-y-0.5 hover:border-forest hover:bg-sage/60">
+              <span data-i18n="viewExperience">View Experience</span><i data-lucide="arrow-down" class="h-4 w-4"></i>
+            </a>
+          </div>
+          <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium text-slate-500">
+            <a href="mailto:hahoangnguyen25@gmail.com" class="inline-flex items-center gap-2 transition hover:text-forest"><i data-lucide="mail" class="h-4 w-4 text-forest"></i>hahoangnguyen25@gmail.com</a>
+            <a href="tel:0375580411" class="inline-flex items-center gap-2 transition hover:text-forest"><i data-lucide="phone" class="h-4 w-4 text-forest"></i>0375580411</a>
+          </div>
+        </div>
+
+        <div class="reveal order-1 mx-auto w-full max-w-[410px] md:order-2">
+          <div class="relative mx-auto aspect-[.92] max-h-[470px] w-full">
+            <div class="absolute inset-5 rounded-[2rem] bg-forest"></div>
+            <div class="portrait-dashes absolute inset-0 overflow-hidden rounded-[2rem] border border-forest/10 bg-[#eef3f0] shadow-soft">
+              <div class="absolute inset-0 bg-gradient-to-br from-white/75 via-transparent to-forest/10"></div>
+              <div class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+                <div class="mb-5 flex h-28 w-28 items-center justify-center rounded-full border border-forest/15 bg-white/80 text-forest shadow-sm sm:h-32 sm:w-32">
+                  <i data-lucide="user-round" class="h-14 w-14 stroke-[1.15] sm:h-16 sm:w-16"></i>
+                </div>
+                <p data-i18n="portraitPlaceholder" class="text-xs font-bold uppercase tracking-[.16em] text-forest">Portrait photo placeholder</p>
+                <p data-i18n="portraitHint" class="mt-2 max-w-[220px] text-xs leading-5 text-slate-500">Replace this area with your professional portrait</p>
+              </div>
+              <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-2xl border border-white/80 bg-white/90 px-4 py-3 shadow-sm backdrop-blur">
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-[.14em] text-slate-400" data-i18n="basedIn">Based in</p>
+                  <p class="mt-1 text-xs font-bold text-ink">Ho Chi Minh City, VN</p>
+                </div>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-sage text-forest"><i data-lucide="map-pin" class="h-4 w-4"></i></span>
+              </div>
+            </div>
+            <div class="absolute -left-3 top-14 flex items-center gap-2 rounded-xl border border-forest/10 bg-white px-3.5 py-3 shadow-soft sm:-left-7">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-sage text-forest"><i data-lucide="ship" class="h-4 w-4"></i></span>
+              <span class="text-[10px] font-bold leading-4 text-ink">END-TO-END<br><span class="font-medium text-slate-500">Operations</span></span>
+            </div>
+            <div class="absolute -right-2 top-[42%] flex items-center gap-2 rounded-xl border border-forest/10 bg-white px-3.5 py-3 shadow-soft sm:-right-8">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#fbf5e8] text-[#92733a]"><i data-lucide="file-check-2" class="h-4 w-4"></i></span>
+              <span class="text-[10px] font-bold leading-4 text-ink">ECUS5<br><span class="font-medium text-slate-500">Customs</span></span>
+            </div>
+            <div class="absolute -bottom-3 left-[16%] h-16 w-16 rounded-full border-[10px] border-white bg-sand shadow-lg shadow-sand/20"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="highlights" class="relative z-10 mx-auto -mt-2 max-w-7xl px-5 pb-12 sm:px-8">
+      <div class="reveal grid overflow-hidden rounded-2xl border border-forest/10 bg-white shadow-soft sm:grid-cols-2 lg:grid-cols-4">
+        <div class="flex items-center gap-4 border-b border-forest/10 p-5 sm:p-6 lg:border-b-0 lg:border-r">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sage text-forest"><i data-lucide="calendar-days" class="h-5 w-5"></i></span>
+          <div><p class="text-xl font-extrabold tracking-tight text-ink">3<span class="text-forest">+</span></p><p data-i18n="metricYears" class="mt-0.5 text-[11px] font-medium text-slate-500">Years Experience</p></div>
+        </div>
+        <div class="flex items-center gap-4 border-b border-forest/10 p-5 sm:p-6 lg:border-b-0 lg:border-r">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sage text-forest"><i data-lucide="container" class="h-5 w-5"></i></span>
+          <div><p class="text-xl font-extrabold tracking-tight text-ink">40–60</p><p data-i18n="metricShipments" class="mt-0.5 text-[11px] font-medium text-slate-500">Shipments / Month</p></div>
+        </div>
+        <div class="flex items-center gap-4 border-b border-forest/10 p-5 sm:border-b-0 sm:p-6 lg:border-r">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fbf5e8] text-[#92733a]"><i data-lucide="route" class="h-5 w-5"></i></span>
+          <div><p data-i18n="metricDoor" class="text-sm font-extrabold tracking-tight text-ink">Door-to-Door</p><p data-i18n="metricEnd" class="mt-0.5 text-[11px] font-medium text-slate-500">End-to-End Operations</p></div>
+        </div>
+        <div class="flex items-center gap-4 p-5 sm:p-6">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sage text-forest"><i data-lucide="file-check-2" class="h-5 w-5"></i></span>
+          <div><p class="text-sm font-extrabold tracking-tight text-ink">ECUS5</p><p data-i18n="metricCustoms" class="mt-0.5 text-[11px] font-medium text-slate-500">Customs Specialist</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="bg-mist py-20 sm:py-24">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 md:grid-cols-[.72fr_1.28fr] md:gap-16">
+        <div class="reveal">
+          <p data-i18n="sectionAbout" class="text-xs font-extrabold uppercase tracking-[.2em] text-forest">About me</p>
+          <h2 data-i18n="aboutTitle" class="mt-4 max-w-sm text-3xl font-extrabold leading-tight tracking-[-.04em] text-ink sm:text-4xl">Reliable operations, from origin to delivery.</h2>
+          <div class="mt-6 h-1 w-14 rounded-full bg-sand"></div>
+        </div>
+        <div class="reveal">
+          <p data-i18n="aboutText" class="text-sm leading-8 text-slate-600 sm:text-base sm:leading-9">Logistics Executive with over 3 years of experience in end-to-end import-export operations (door-to-door), including documentation, customs clearance, shipment coordination, and delivery tracking. Strong in handling customs procedures, managing multiple shipments, and resolving operational issues to ensure timely clearance and delivery. Experienced in coordinating with suppliers, forwarders, and internal teams to maintain smooth logistics operations and minimize additional costs.</p>
+          <div class="mt-8 grid gap-4 sm:grid-cols-3">
+            <div class="rounded-xl border border-forest/10 bg-white p-4">
+              <i data-lucide="clipboard-check" class="h-5 w-5 text-forest"></i>
+              <p data-i18n="aboutPoint1" class="mt-3 text-xs font-bold leading-5 text-ink">Accurate documentation</p>
+            </div>
+            <div class="rounded-xl border border-forest/10 bg-white p-4">
+              <i data-lucide="badge-check" class="h-5 w-5 text-forest"></i>
+              <p data-i18n="aboutPoint2" class="mt-3 text-xs font-bold leading-5 text-ink">Customs & clearance</p>
+            </div>
+            <div class="rounded-xl border border-forest/10 bg-white p-4">
+              <i data-lucide="shield-check" class="h-5 w-5 text-forest"></i>
+              <p data-i18n="aboutPoint3" class="mt-3 text-xs font-bold leading-5 text-ink">Risk & cost control</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p data-i18n="sectionExperience" class="text-xs font-extrabold uppercase tracking-[.2em] text-forest">Career journey</p>
+            <h2 data-i18n="experienceTitle" class="mt-3 text-3xl font-extrabold tracking-[-.04em] text-ink sm:text-4xl">Experience</h2>
+          </div>
+          <p data-i18n="experienceSub" class="max-w-sm text-sm leading-6 text-slate-500">Hands-on logistics and e-commerce operations experience.</p>
+        </div>
+
+        <div class="timeline-line relative space-y-10 pl-8 sm:pl-10">
+          <article class="reveal relative rounded-2xl border border-forest/10 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft sm:p-8">
+            <span class="absolute -left-[31px] top-8 h-4 w-4 rounded-full border-[4px] border-white bg-forest ring-1 ring-forest/20 sm:-left-[39px]"></span>
+            <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+              <div>
+                <span data-i18n="currentRole" class="inline-flex rounded-full bg-sage px-3 py-1 text-[10px] font-bold uppercase tracking-[.12em] text-forest">Current role</span>
+                <h3 data-i18n="job1Title" class="mt-3 text-lg font-extrabold text-ink sm:text-xl">Import – Export Executive</h3>
+                <p class="mt-1 text-sm font-semibold text-forest">VFHCM LOGISTICS CO., LTD</p>
+              </div>
+              <span class="inline-flex w-fit items-center gap-2 rounded-full border border-forest/10 px-3.5 py-2 text-xs font-bold text-slate-600"><i data-lucide="calendar-range" class="h-4 w-4 text-forest"></i>Apr 2023 – Present</span>
+            </div>
+            <div class="mt-7 grid gap-6 border-t border-forest/10 pt-6 lg:grid-cols-2">
+              <div>
+                <h4 data-i18n="groupProcess" class="mb-3 flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.12em] text-ink"><i data-lucide="files" class="h-4 w-4 text-forest"></i>Process & documentation</h4>
+                <ul class="space-y-2.5 text-xs leading-6 text-slate-600">
+                  <li data-i18n="job1Bullet1" class="flex gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand"></span><span>Manage end-to-end (door-to-door) import-export shipments from documentation to final delivery.</span></li>
+                  <li data-i18n="job1Bullet2" class="flex gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand"></span><span>Prepare and verify Invoice, Packing List, Bill of Lading, C/O, and customs declarations.</span></li>
+                  <li data-i18n="job1Bullet3" class="flex gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand"></span><span>Coordinate suppliers, forwarders, warehouses, and transport providers for on-time delivery.</span></li>
+                  <li data-i18n="job1Bullet4" class="flex gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand"></span><span>Monitor vessel and flight schedules, identify delays, and provide timely updates and solutions.</span></li>
+                </ul>
+              </div>
+              <div>
+                <h4 data-i18n="groupCustoms" class="mb-3 flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.12em] text-ink"><i data-lucide="stamp" class="h-4 w-4 text-forest"></i>Customs & coordination</h4>
+                <ul class="space-y-2.5 text-xs leading-6 text-slate-600">
+                  <li data-i18n="job1Bullet5" class="flex gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand"></span><span>Perform customs declarations using ECUS5 and coordinate with forwarders for smooth, timely clearance.</span></li>
+                  <li data-i18n="job1Bullet6" class="flex gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand"></span><span>Handle operational issues, including shipment delays, documentation discrepancies, and customs clearance problems.</span></li>
+                </ul>
+                <h4 data-i18n="groupRisk" class="mb-3 mt-6 flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.12em] text-ink"><i data-lucide="shield-alert" class="h-4 w-4 text-forest"></i>Risk & cost management</h4>
+                <ul class="space-y-2.5 text-xs leading-6 text-slate-600">
+                  <li data-i18n="job1Bullet7" class="flex gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand"></span><span>Handle customs-related and arising charges; coordinate issue resolution to support smooth clearance.</span></li>
+                  <li data-i18n="job1Bullet8" class="flex gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand"></span><span>Support cost reconciliation and identify delay or documentation risks that may create extra costs; act to minimize impact.</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-7 flex flex-col gap-3 rounded-xl bg-forest px-5 py-4 text-white sm:flex-row sm:items-center sm:justify-between">
+              <div class="flex items-center gap-3"><i data-lucide="container" class="h-5 w-5 text-sand"></i><span data-i18n="throughput" class="text-xs font-semibold">Shipment throughput</span></div>
+              <p class="text-sm font-extrabold"><span data-i18n="shipmentCount">40–60 shipments / month</span><span data-i18n="accuracyNote" class="ml-1 text-xs font-medium text-white/70">· High accuracy, minimal delays</span></p>
+            </div>
+          </article>
+
+          <article class="reveal relative rounded-2xl border border-forest/10 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft sm:p-8">
+            <span class="absolute -left-[31px] top-8 h-4 w-4 rounded-full border-[4px] border-white bg-sand ring-1 ring-sand/40 sm:-left-[39px]"></span>
+            <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+              <div>
+                <span data-i18n="previousRole" class="inline-flex rounded-full bg-[#fbf5e8] px-3 py-1 text-[10px] font-bold uppercase tracking-[.12em] text-[#92733a]">Previous role</span>
+                <h3 data-i18n="job2Title" class="mt-3 text-lg font-extrabold text-ink sm:text-xl">E-commerce Admin (Shopee/Lazada Operations)</h3>
+                <p class="mt-1 text-sm font-semibold text-forest">WOIM CO., LTD</p>
+              </div>
+              <span class="inline-flex w-fit items-center gap-2 rounded-full border border-forest/10 px-3.5 py-2 text-xs font-bold text-slate-600"><i data-lucide="calendar-range" class="h-4 w-4 text-forest"></i>Feb 2021 – Dec 2022</span>
+            </div>
+            <div class="mt-6 grid gap-3 border-t border-forest/10 pt-6 sm:grid-cols-2">
+              <div data-i18n="job2Bullet1" class="flex gap-2 text-xs leading-6 text-slate-600"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand"></span><span>Managed daily order processing and coordinated with the warehouse for timely fulfillment.</span></div>
+              <div data-i18n="job2Bullet2" class="flex gap-2 text-xs leading-6 text-slate-600"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand"></span><span>Monitored inventory and updated product listings across e-commerce platforms.</span></div>
+              <div data-i18n="job2Bullet3" class="flex gap-2 text-xs leading-6 text-slate-600"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand"></span><span>Handled order issues, including returns, cancellations, and stock discrepancies.</span></div>
+              <div data-i18n="job2Bullet4" class="flex gap-2 text-xs leading-6 text-slate-600"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand"></span><span>Prepared sales reports and tracked performance using Excel.</span></div>
+              <div data-i18n="job2Bullet5" class="flex gap-2 text-xs leading-6 text-slate-600 sm:col-span-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sand"></span><span>Collaborated with internal teams to improve the order processing workflow.</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="bg-mist py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal mb-10">
+          <p data-i18n="sectionSkills" class="text-xs font-extrabold uppercase tracking-[.2em] text-forest">What I do</p>
+          <h2 data-i18n="skillsTitle" class="mt-3 text-3xl font-extrabold tracking-[-.04em] text-ink sm:text-4xl">Core skills & languages</h2>
+        </div>
+        <div class="grid gap-8 lg:grid-cols-[1.4fr_.6fr]">
+          <div class="reveal rounded-2xl border border-forest/10 bg-white p-5 shadow-sm sm:p-7">
+            <h3 data-i18n="coreSkills" class="mb-5 flex items-center gap-2 text-sm font-extrabold text-ink"><i data-lucide="boxes" class="h-5 w-5 text-forest"></i>Core skills</h3>
+            <div class="flex flex-wrap gap-2.5">
+              <span data-i18n="skill1" class="skill-tag inline-flex items-center gap-2 rounded-lg border border-forest/10 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-600 transition hover:border-forest/30 hover:bg-sage/70 hover:text-forest"><i data-lucide="ship" class="h-4 w-4 text-forest"></i>Import – Export Operations (End-to-End)</span>
+              <span data-i18n="skill2" class="skill-tag inline-flex items-center gap-2 rounded-lg border border-forest/10 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-600 transition hover:border-forest/30 hover:bg-sage/70 hover:text-forest"><i data-lucide="file-check-2" class="h-4 w-4 text-forest"></i>Customs Declaration & Documentation (ECUS5)</span>
+              <span data-i18n="skill3" class="skill-tag inline-flex items-center gap-2 rounded-lg border border-forest/10 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-600 transition hover:border-forest/30 hover:bg-sage/70 hover:text-forest"><i data-lucide="route" class="h-4 w-4 text-forest"></i>Shipment Coordination & Delivery Tracking</span>
+              <span data-i18n="skill4" class="skill-tag inline-flex items-center gap-2 rounded-lg border border-forest/10 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-600 transition hover:border-forest/30 hover:bg-sage/70 hover:text-forest"><i data-lucide="network" class="h-4 w-4 text-forest"></i>Vendor & Forwarder Coordination</span>
+              <span data-i18n="skill5" class="skill-tag inline-flex items-center gap-2 rounded-lg border border-forest/10 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-600 transition hover:border-forest/30 hover:bg-sage/70 hover:text-forest"><i data-lucide="receipt" class="h-4 w-4 text-forest"></i>Customs Cost Handling & Issue Resolution</span>
+              <span data-i18n="skill6" class="skill-tag inline-flex items-center gap-2 rounded-lg border border-forest/10 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-600 transition hover:border-forest/30 hover:bg-sage/70 hover:text-forest"><i data-lucide="lightbulb" class="h-4 w-4 text-forest"></i>Problem Solving & Issue Handling</span>
+              <span data-i18n="skill7" class="skill-tag inline-flex items-center gap-2 rounded-lg border border-forest/10 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-600 transition hover:border-forest/30 hover:bg-sage/70 hover:text-forest"><i data-lucide="table-2" class="h-4 w-4 text-forest"></i>Microsoft Excel (Pivot Table, VLOOKUP/XLOOKUP, Data Validation)</span>
+            </div>
+          </div>
+          <div class="reveal rounded-2xl bg-forest p-5 text-white shadow-soft sm:p-7">
+            <h3 data-i18n="languagesTitle" class="mb-6 flex items-center gap-2 text-sm font-extrabold"><i data-lucide="languages" class="h-5 w-5 text-sand"></i>Languages</h3>
+            <div class="space-y-5">
+              <div class="flex items-start justify-between gap-4 border-b border-white/15 pb-5">
+                <div><p data-i18n="vietnamese" class="text-sm font-bold">Vietnamese</p><p data-i18n="native" class="mt-1 text-xs text-white/65">Native</p></div>
+                <span class="rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold text-sand">母語</span>
+              </div>
+              <div class="flex items-start justify-between gap-4">
+                <div><p data-i18n="english" class="text-sm font-bold">English</p><p data-i18n="intermediate" class="mt-1 text-xs text-white/65">Intermediate – Reading & Writing</p></div>
+                <span class="rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold text-sand">EN</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal mb-10">
+          <p data-i18n="sectionEducation" class="text-xs font-extrabold uppercase tracking-[.2em] text-forest">Academic background</p>
+          <h2 data-i18n="educationTitle" class="mt-3 text-3xl font-extrabold tracking-[-.04em] text-ink sm:text-4xl">Education</h2>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2">
+          <article class="reveal group rounded-2xl border border-forest/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-forest/25 hover:shadow-soft sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-sage text-forest"><i data-lucide="graduation-cap" class="h-6 w-6"></i></span>
+              <span class="rounded-full bg-sage px-3 py-1.5 text-[10px] font-bold text-forest">2025 – Present</span>
+            </div>
+            <h3 class="mt-6 text-base font-extrabold leading-6 text-ink">University of Economics Ho Chi Minh City (UEH)</h3>
+            <p data-i18n="degree1" class="mt-2 text-sm text-slate-600">Bachelor of E-commerce (Top-up Program)</p>
+          </article>
+          <article class="reveal group rounded-2xl border border-forest/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-forest/25 hover:shadow-soft sm:p-7">
+            <div class="flex items-start justify-between gap-4">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#fbf5e8] text-[#92733a]"><i data-lucide="book-open-check" class="h-6 w-6"></i></span>
+              <span class="rounded-full bg-[#fbf5e8] px-3 py-1.5 text-[10px] font-bold text-[#92733a]">2020 – 2022</span>
+            </div>
+            <h3 class="mt-6 text-base font-extrabold leading-6 text-ink">College of Foreign Economic Relations</h3>
+            <p data-i18n="degree2" class="mt-2 text-sm text-slate-600">Major: Import-Export Business</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="bg-forest py-20 text-white sm:py-24">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
+        <div class="reveal">
+          <p data-i18n="sectionContact" class="text-xs font-extrabold uppercase tracking-[.2em] text-sand">Get in touch</p>
+          <h2 data-i18n="contactTitle" class="mt-4 max-w-md text-3xl font-extrabold leading-tight tracking-[-.04em] sm:text-4xl">Let’s keep your operations moving.</h2>
+          <p data-i18n="contactIntro" class="mt-4 max-w-md text-sm leading-7 text-white/70">For opportunities or professional inquiries, feel free to reach out using the details below.</p>
+          <div class="mt-8 space-y-4">
+            <a href="mailto:hahoangnguyen25@gmail.com" class="flex items-center gap-4 rounded-xl border border-white/15 p-4 transition hover:border-white/35 hover:bg-white/5">
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-sand"><i data-lucide="mail" class="h-5 w-5"></i></span>
+              <span><span data-i18n="emailLabel" class="block text-[10px] font-bold uppercase tracking-[.14em] text-white/50">Email</span><span class="mt-1 block text-sm font-semibold">hahoangnguyen25@gmail.com</span></span>
+            </a>
+            <a href="tel:0375580411" class="flex items-center gap-4 rounded-xl border border-white/15 p-4 transition hover:border-white/35 hover:bg-white/5">
+              <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-sand"><i data-lucide="phone" class="h-5 w-5"></i></span>
+              <span><span data-i18n="phoneLabel" class="block text-[10px] font-bold uppercase tracking-[.14em] text-white/50">Phone</span><span class="mt-1 block text-sm font-semibold">0375580411</span></span>
+            </a>
+            <div class="flex items-center gap-4 rounded-xl border border-white/15 p-4">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-sand"><i data-lucide="map-pin" class="h-5 w-5"></i></span>
+              <span><span data-i18n="locationLabel" class="block text-[10px] font-bold uppercase tracking-[.14em] text-white/50">Address</span><span data-i18n="address" class="mt-1 block text-sm font-semibold leading-6">Phan Van Tri Street, Binh Loi Trung Ward (Binh Thanh District), HCMC</span></span>
+            </div>
+            <div class="flex items-center gap-4 rounded-xl border border-white/15 p-4">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-sand"><i data-lucide="cake" class="h-5 w-5"></i></span>
+              <span><span data-i18n="birthLabel" class="block text-[10px] font-bold uppercase tracking-[.14em] text-white/50">Date of birth</span><span class="mt-1 block text-sm font-semibold">04/11/2002</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="reveal rounded-2xl bg-white p-5 text-ink shadow-soft sm:p-8">
+          <h3 data-i18n="formTitle" class="text-lg font-extrabold">Send a quick message</h3>
+          <p data-i18n="formNote" class="mt-2 text-xs leading-5 text-slate-500">This form opens your email app with the message prepared.</p>
+          <form id="contactForm" class="mt-6 space-y-4">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <label class="block"><span data-i18n="nameLabel" class="mb-2 block text-xs font-bold text-slate-600">Your name</span><input id="senderName" name="name" required autocomplete="name" class="w-full rounded-lg border border-slate-200 bg-mist px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-forest focus:ring-2 focus:ring-forest/10" placeholder="Jane Smith"></label>
+              <label class="block"><span data-i18n="senderEmailLabel" class="mb-2 block text-xs font-bold text-slate-600">Your email</span><input id="senderEmail" name="email" type="email" required autocomplete="email" class="w-full rounded-lg border border-slate-200 bg-mist px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-forest focus:ring-2 focus:ring-forest/10" placeholder="jane@company.com"></label>
+            </div>
+            <label class="block"><span data-i18n="subjectLabel" class="mb-2 block text-xs font-bold text-slate-600">Subject</span><input id="messageSubject" name="subject" required class="w-full rounded-lg border border-slate-200 bg-mist px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-forest focus:ring-2 focus:ring-forest/10" placeholder="Opportunity / Inquiry"></label>
+            <label class="block"><span data-i18n="messageLabel" class="mb-2 block text-xs font-bold text-slate-600">Message</span><textarea id="messageBody" name="message" rows="4" required class="w-full resize-y rounded-lg border border-slate-200 bg-mist px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-forest focus:ring-2 focus:ring-forest/10" placeholder="Write your message here..."></textarea></label>
+            <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-6 py-3.5 text-sm font-bold text-white transition hover:bg-forestDark sm:w-auto"><span data-i18n="sendMessage">Prepare email</span><i data-lucide="send" class="h-4 w-4"></i></button>
+            <p id="formMessage" class="hidden text-xs font-medium text-forest" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-forestDark text-white/65">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-6 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <p>© <span id="currentYear"></span> HOANG NGUYEN LAN HA</p>
+      <p data-i18n="footerNote">Logistics Executive · Import–Export Operations</p>
+      <a data-i18n="backTop" href="#home" class="inline-flex items-center gap-1 font-semibold text-white transition hover:text-sand">Back to top <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        navAbout: "About", navHighlights: "Highlights", navExperience: "Experience", navSkills: "Skills", navEducation: "Education", navContact: "Contact",
+        available: "Logistics · Import · Export", heroEyebrow: "Logistics Executive", heroTitle: "LOGISTICS EXECUTIVE | IMPORT – EXPORT OPERATIONS",
+        heroIntro: "Managing end-to-end, door-to-door import-export operations—from documentation and customs clearance to shipment coordination and final delivery. Focused on smooth operations, timely delivery, and minimizing additional costs.",
+        contactMe: "Contact Me", viewExperience: "View Experience", portraitPlaceholder: "Portrait photo placeholder", portraitHint: "Replace this area with your professional portrait", basedIn: "Based in",
+        metricYears: "Years Experience", metricShipments: "Shipments / Month", metricDoor: "Door-to-Door", metricEnd: "End-to-End Operations", metricCustoms: "Customs Specialist",
+        sectionAbout: "About me", aboutTitle: "Reliable operations, from origin to delivery.",
+        aboutText: "Logistics Executive with over 3 years of experience in end-to-end import-export operations (door-to-door), including documentation, customs clearance, shipment coordination, and delivery tracking. Strong in handling customs procedures, managing multiple shipments, and resolving operational issues to ensure timely clearance and delivery. Experienced in coordinating with suppliers, forwarders, and internal teams to maintain smooth logistics operations and minimize additional costs.",
+        aboutPoint1: "Accurate documentation", aboutPoint2: "Customs & clearance", aboutPoint3: "Risk & cost control",
+        sectionExperience: "Career journey", experienceTitle: "Experience", experienceSub: "Hands-on logistics and e-commerce operations experience.",
+        currentRole: "Current role", previousRole: "Previous role", job1Title: "Import – Export Executive",
+        groupProcess: "Process & documentation", groupCustoms: "Customs & coordination", groupRisk: "Risk & cost management",
+        job1Bullet1: "Manage end-to-end (door-to-door) import-export shipments from documentation to final delivery.",
+        job1Bullet2: "Prepare and verify Invoice, Packing List, Bill of Lading, C/O, and customs declarations.",
+        job1Bullet3: "Coordinate suppliers, forwarders, warehouses, and transport providers for on-time delivery.",
+        job1Bullet4: "Monitor vessel and flight schedules, identify delays, and provide timely updates and solutions.",
+        job1Bullet5: "Perform customs declarations using ECUS5 and coordinate with forwarders for smooth, timely clearance.",
+        job1Bullet6: "Handle operational issues, including shipment delays, documentation discrepancies, and customs clearance problems.",
+        job1Bullet7: "Handle customs-related and arising charges; coordinate issue resolution to support smooth clearance.",
+        job1Bullet8: "Support cost reconciliation and identify delay or documentation risks that may create extra costs; act to minimize impact.",
+        throughput: "Shipment throughput", shipmentCount: "40–60 shipments / month", accuracyNote: "· High accuracy, minimal delays",
+        job2Title: "E-commerce Admin (Shopee/Lazada Operations)",
+        job2Bullet1: "Managed daily order processing and coordinated with the warehouse for timely fulfillment.",
+        job2Bullet2: "Monitored inventory and updated product listings across e-commerce platforms.",
+        job2Bullet3: "Handled order issues, including returns, cancellations, and stock discrepancies.",
+        job2Bullet4: "Prepared sales reports and tracked performance using Excel.",
+        job2Bullet5: "Collaborated with internal teams to improve the order processing workflow.",
+        sectionSkills: "What I do", skillsTitle: "Core skills & languages", coreSkills: "Core skills", languagesTitle: "Languages",
+        skill1: "Import – Export Operations (End-to-End)", skill2: "Customs Declaration & Documentation (ECUS5)", skill3: "Shipment Coordination & Delivery Tracking",
+        skill4: "Vendor & Forwarder Coordination", skill5: "Customs Cost Handling & Issue Resolution", skill6: "Problem Solving & Issue Handling",
+        skill7: "Microsoft Excel (Pivot Table, VLOOKUP/XLOOKUP, Data Validation)", vietnamese: "Vietnamese", native: "Native", english: "English", intermediate: "Intermediate – Reading & Writing",
+        sectionEducation: "Academic background", educationTitle: "Education", degree1: "Bachelor of E-commerce (Top-up Program)", degree2: "Major: Import-Export Business",
+        sectionContact: "Get in touch", contactTitle: "Let’s keep your operations moving.",
+        contactIntro: "For opportunities or professional inquiries, feel free to reach out using the details below.",
+        emailLabel: "Email", phoneLabel: "Phone", locationLabel: "Address", address: "Phan Van Tri Street, Binh Loi Trung Ward (Binh Thanh District), HCMC", birthLabel: "Date of birth",
+        formTitle: "Send a quick message", formNote: "This form opens your email app with the message prepared.", nameLabel: "Your name", senderEmailLabel: "Your email", subjectLabel: "Subject", messageLabel: "Message", sendMessage: "Prepare email",
+        footerNote: "Logistics Executive · Import–Export Operations", backTop: "Back to top"
+      },
+      vi: {
+        navAbout: "Giới thiệu", navHighlights: "Điểm nổi bật", navExperience: "Kinh nghiệm", navSkills: "Kỹ năng", navEducation: "Học vấn", navContact: "Liên hệ",
+        available: "Logistics · Xuất nhập khẩu", heroEyebrow: "Chuyên viên Logistics", heroTitle: "CHUYÊN VIÊN LOGISTICS | VẬN HÀNH XUẤT NHẬP KHẨU",
+        heroIntro: "Quản lý quy trình xuất nhập khẩu trọn gói, door-to-door — từ chứng từ, thông quan đến điều phối lô hàng và giao hàng cuối cùng. Tập trung đảm bảo vận hành thông suốt, giao hàng đúng hạn và hạn chế chi phí phát sinh.",
+        contactMe: "Liên hệ", viewExperience: "Xem kinh nghiệm", portraitPlaceholder: "Khung ảnh chân dung", portraitHint: "Thay khu vực này bằng ảnh chân dung chuyên nghiệp của bạn", basedIn: "Khu vực",
+        metricYears: "Năm kinh nghiệm", metricShipments: "Lô hàng / Tháng", metricDoor: "Door-to-Door", metricEnd: "Vận hành trọn gói", metricCustoms: "Chuyên viên hải quan",
+        sectionAbout: "Về tôi", aboutTitle: "Vận hành tin cậy, từ điểm đi đến điểm giao.",
+        aboutText: "Chuyên viên Logistics với hơn 3 năm kinh nghiệm vận hành xuất nhập khẩu trọn gói (door-to-door), bao gồm chứng từ, thông quan, điều phối lô hàng và theo dõi giao hàng. Có thế mạnh xử lý thủ tục hải quan, quản lý nhiều lô hàng và giải quyết vấn đề vận hành để đảm bảo thông quan, giao hàng đúng hạn. Có kinh nghiệm phối hợp với nhà cung cấp, forwarder và các nhóm nội bộ nhằm duy trì hoạt động logistics thông suốt, hạn chế chi phí phát sinh.",
+        aboutPoint1: "Chứng từ chính xác", aboutPoint2: "Hải quan & thông quan", aboutPoint3: "Kiểm soát rủi ro & chi phí",
+        sectionExperience: "Hành trình nghề nghiệp", experienceTitle: "Kinh nghiệm", experienceSub: "Kinh nghiệm thực tiễn trong logistics và vận hành thương mại điện tử.",
+        currentRole: "Vị trí hiện tại", previousRole: "Vị trí trước đây", job1Title: "Chuyên viên Xuất nhập khẩu",
+        groupProcess: "Quy trình & chứng từ", groupCustoms: "Hải quan & điều phối", groupRisk: "Quản lý rủi ro & chi phí",
+        job1Bullet1: "Quản lý lô hàng xuất nhập khẩu trọn gói (door-to-door), từ chứng từ đến giao hàng cuối cùng.",
+        job1Bullet2: "Chuẩn bị và kiểm tra Invoice, Packing List, Bill of Lading, C/O và tờ khai hải quan.",
+        job1Bullet3: "Điều phối nhà cung cấp, forwarder, kho và đơn vị vận tải để giao hàng đúng hạn.",
+        job1Bullet4: "Theo dõi lịch tàu, chuyến bay; chủ động nhận diện chậm trễ và cập nhật, đề xuất giải pháp kịp thời.",
+        job1Bullet5: "Thực hiện khai báo hải quan bằng ECUS5 và phối hợp với forwarder để thông quan suôn sẻ, đúng hạn.",
+        job1Bullet6: "Xử lý vấn đề vận hành gồm chậm trễ lô hàng, sai lệch chứng từ và vấn đề thông quan.",
+        job1Bullet7: "Xử lý chi phí hải quan và phí phát sinh; phối hợp giải quyết vấn đề để hỗ trợ thông quan suôn sẻ.",
+        job1Bullet8: "Hỗ trợ đối soát chi phí, nhận diện rủi ro chậm trễ hoặc sai chứng từ có thể phát sinh chi phí và giảm thiểu tác động.",
+        throughput: "Sản lượng xử lý", shipmentCount: "40–60 lô hàng / tháng", accuracyNote: "· Độ chính xác cao, ít chậm trễ",
+        job2Title: "Quản trị viên Thương mại điện tử (Shopee/Lazada)",
+        job2Bullet1: "Quản lý xử lý đơn hàng hằng ngày và phối hợp với kho để hoàn tất đơn đúng hạn.",
+        job2Bullet2: "Theo dõi tồn kho và cập nhật danh sách sản phẩm trên các nền tảng thương mại điện tử.",
+        job2Bullet3: "Xử lý vấn đề đơn hàng gồm đổi trả, hủy đơn và sai lệch tồn kho.",
+        job2Bullet4: "Lập báo cáo bán hàng và theo dõi hiệu suất bằng Excel.",
+        job2Bullet5: "Phối hợp với các nhóm nội bộ để cải thiện quy trình xử lý đơn hàng.",
+        sectionSkills: "Năng lực chuyên môn", skillsTitle: "Kỹ năng & ngoại ngữ", coreSkills: "Kỹ năng cốt lõi", languagesTitle: "Ngoại ngữ",
+        skill1: "Vận hành Xuất nhập khẩu (Trọn gói)", skill2: "Khai báo & Chứng từ Hải quan (ECUS5)", skill3: "Điều phối Lô hàng & Theo dõi Giao hàng",
+        skill4: "Điều phối Nhà cung cấp & Forwarder", skill5: "Xử lý Chi phí Hải quan & Giải quyết Vấn đề", skill6: "Giải quyết Vấn đề & Xử lý Sự cố",
+        skill7: "Microsoft Excel (Pivot Table, VLOOKUP/XLOOKUP, Data Validation)", vietnamese: "Tiếng Việt", native: "Bản ngữ", english: "Tiếng Anh", intermediate: "Trung cấp – Đọc & Viết",
+        sectionEducation: "Nền tảng học vấn", educationTitle: "Học vấn", degree1: "Cử nhân Thương mại điện tử (Chương trình liên thông)", degree2: "Chuyên ngành: Kinh doanh Xuất nhập khẩu",
+        sectionContact: "Kết nối", contactTitle: "Cùng đảm bảo vận hành luôn thông suốt.",
+        contactIntro: "Để trao đổi về cơ hội nghề nghiệp hoặc công việc, vui lòng liên hệ qua thông tin bên dưới.",
+        emailLabel: "Email", phoneLabel: "Điện thoại", locationLabel: "Địa chỉ", address: "Đường Phan Văn Trị, Phường Bình Lợi Trung (Quận Bình Thạnh), TP. Hồ Chí Minh", birthLabel: "Ngày sinh",
+        formTitle: "Gửi tin nhắn nhanh", formNote: "Biểu mẫu sẽ mở ứng dụng email với nội dung đã được chuẩn bị.", nameLabel: "Tên của bạn", senderEmailLabel: "Email của bạn", subjectLabel: "Tiêu đề", messageLabel: "Tin nhắn", sendMessage: "Soạn email",
+        footerNote: "Chuyên viên Logistics · Vận hành Xuất nhập khẩu", backTop: "Lên đầu trang"
+      }
+    };
+
+    let currentLanguage = "en";
+    const languageToggle = document.getElementById("languageToggle");
+    const languageLabel = document.getElementById("languageLabel");
+
+    function setLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language;
+      languageLabel.textContent = language === "en" ? "VI" : "EN";
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const translation = translations[language][element.dataset.i18n];
+        if (translation) {
+          const textNode = Array.from(element.childNodes).find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+          if (textNode) {
+            textNode.textContent = translation;
+          } else {
+            const textContainer = element.lastElementChild;
+            if (textContainer) textContainer.textContent = translation;
+            else element.textContent = translation;
+          }
+        }
+      });
+      languageToggle.setAttribute("aria-label", language === "en" ? "Switch to Vietnamese" : "Switch to English");
+    }
+
+    languageToggle.addEventListener("click", () => setLanguage(currentLanguage === "en" ? "vi" : "en"));
+
+    const mobileMenuButton = document.getElementById("mobileMenuButton");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileMenuButton.addEventListener("click", () => {
+      const isExpanded = mobileMenuButton.getAttribute("aria-expanded") === "true";
+      mobileMenuButton.setAttribute("aria-expanded", String(!isExpanded));
+      mobileMenuButton.setAttribute("aria-label", isExpanded ? "Open navigation menu" : "Close navigation menu");
+      mobileMenu.classList.toggle("hidden", isExpanded);
+      mobileMenuButton.innerHTML = isExpanded ? '<i data-lucide="menu" class="h-5 w-5"></i>' : '<i data-lucide="x" class="h-5 w-5"></i>';
+      lucide.createIcons();
+    });
+    mobileMenu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+      mobileMenu.classList.add("hidden");
+      mobileMenuButton.setAttribute("aria-expanded", "false");
+      mobileMenuButton.setAttribute("aria-label", "Open navigation menu");
+      mobileMenuButton.innerHTML = '<i data-lucide="menu" class="h-5 w-5"></i>';
+      lucide.createIcons();
+    }));
+
+    const contactForm = document.getElementById("contactForm");
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!contactForm.reportValidity()) return;
+      const name = document.getElementById("senderName").value.trim();
+      const email = document.getElementById("senderEmail").value.trim();
+      const subject = document.getElementById("messageSubject").value.trim();
+      const message = document.getElementById("messageBody").value.trim();
+      const body = `${message}\n\n${currentLanguage === "en" ? "From" : "Người gửi"}: ${name}\n${currentLanguage === "en" ? "Email" : "Email"}: ${email}`;
+      const mailto = `mailto:hahoangnguyen25@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      document.getElementById("formMessage").textContent = currentLanguage === "en"
+        ? "Your email app should open with the message prepared."
+        : "Ứng dụng email sẽ mở với tin nhắn đã được chuẩn bị.";
+      document.getElementById("formMessage").classList.remove("hidden");
+      window.location.href = mailto;
+    });
+
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const observer = new IntersectionObserver((entries, instance) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            instance.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    } else {
+      document.querySelectorAll(".reveal").forEach((element) => element.classList.add("is-visible"));
+    }
+    lucide.createIcons();
+  </script>
+</body>
+</html>
