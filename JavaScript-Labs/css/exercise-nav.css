@@ -1,0 +1,19 @@
+/* Nút quay lại danh sách Exercise - dùng chung cho mọi trang bài tập */
+.exercise-nav {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 99999;
+  padding: 8px 14px;
+  font: 600 14px/1.2 "DM Sans", "Segoe UI", Arial, sans-serif;
+  color: #fff !important;
+  background: #0b2b33;
+  border-radius: 999px;
+  text-decoration: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+}
+.exercise-nav:hover, .exercise-nav:focus-visible {
+  background: #0a7c86;
+  outline: 2px solid #f5c400;
+  outline-offset: 2px;
+}
