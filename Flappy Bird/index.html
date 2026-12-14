@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Bird - Bài tập HTML CSS jQuery</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="page">
+        <h1>FLAPPY BIRD</h1>
+        <div id="container">
+            <div class="sky-decoration"></div>
+            <div id="bird" aria-label="Chim"></div>
+            <div id="pole_1" class="pole"></div>
+            <div id="pole_2" class="pole"></div>
+            <div id="level">LEVEL 1</div>
+            <div id="score">0</div>
+            <div id="best_score">BEST: 0</div>
+            <div id="message">
+                <h2 id="message_title">Sẵn sàng bay?</h2>
+                <p id="message_text">Nhấn <b>↓ Arrow Down</b> để chim vỗ cánh.<br>Đạt 50 điểm để chiến thắng!</p>
+            </div>
+            <button id="play_btn">BẮT ĐẦU</button>
+        </div>
+        <button id="restart_btn">CHƠI LẠI</button>
+        <p class="guide">Điều khiển bằng phím mũi tên xuống (↓ Arrow Down). Né các ống nước và đạt 50 điểm để chiến thắng.</p>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

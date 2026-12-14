@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUSIC HOUSE - Cửa hàng nhạc cụ</title>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kartik-v/bootstrap-star-rating@4.1.2/css/star-rating.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kartik-v/bootstrap-star-rating@4.1.2/themes/krajee-svg/theme.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/xzoom/1.0.15/xzoom.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar navbar-inverse">
+ <div class="container">
+  <div class="navbar-header">
+   <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#music-navbar">
+    <span class="sr-only">Mở menu</span><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+   </button>
+   <a class="navbar-brand" href="index.html">MUSIC HOUSE</a>
+  </div>
+  <div class="collapse navbar-collapse" id="music-navbar">
+   <ul class="nav navbar-nav">
+    <li class="active"><a href="index.html">Trang chủ</a></li>
+    <li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown">Sản phẩm <span class="caret"></span></a>
+     <ul class="dropdown-menu"><li><a href="#products">Guitar</a></li><li><a href="#products">Piano</a></li><li><a href="#products">Trống</a></li><li><a href="#products">Ukulele</a></li><li><a href="#products">Phụ kiện</a></li></ul>
+    </li>
+    <li><a href="#sale">Khuyến mãi</a></li><li><a href="#about">Giới thiệu</a></li>
+   </ul>
+   <form class="navbar-form navbar-left" id="search-form"><div class="form-group"><input id="search-input" class="form-control" placeholder="Tìm nhạc cụ..."></div><button class="btn btn-warning" type="submit">Tìm</button></form>
+   <ul class="nav navbar-nav navbar-right">
+    <li><a href="ecommerce-status.html"><span class="glyphicon glyphicon-shopping-cart"></span> Giỏ hàng <span class="badge cart-count">0</span></a></li>
+    <li><a href="#account"><span class="glyphicon glyphicon-user"></span> Tài khoản</a></li>
+   </ul>
+  </div>
+ </div>
+</nav>
+
+<div class="container">
+ <div id="music-slider" class="carousel slide hero-slider" data-ride="carousel" data-interval="4500">
+  <ol class="carousel-indicators"><li data-target="#music-slider" data-slide-to="0" class="active"></li><li data-target="#music-slider" data-slide-to="1"></li><li data-target="#music-slider" data-slide-to="2"></li></ol>
+  <div class="carousel-inner">
+   <div class="item active"><img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=1400&q=85" alt="Guitar"><div class="carousel-caption"><h2>CHẠM ĐẾN ĐAM MÊ ÂM NHẠC</h2><p>Nhạc cụ chất lượng – Khơi nguồn cảm hứng</p><a href="#products" class="btn btn-warning btn-lg">Khám phá ngay</a></div></div>
+   <div class="item"><img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=1400&q=85" alt="Piano"><div class="carousel-caption"><h2>ÂM THANH CỦA RIÊNG BẠN</h2><p>Khám phá bộ sưu tập piano và keyboard</p><a href="#products" class="btn btn-warning btn-lg">Xem sản phẩm</a></div></div>
+   <div class="item"><img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=1400&q=85" alt="Trống"><div class="carousel-caption"><h2>PLAY YOUR MUSIC</h2><p>Thiết bị và phụ kiện cho mọi phong cách</p><a href="#products" class="btn btn-warning btn-lg">Mua sắm</a></div></div>
+  </div>
+  <a class="left carousel-control" href="#music-slider" data-slide="prev"><span class="glyphicon glyphicon-chevron-left"></span></a>
+  <a class="right carousel-control" href="#music-slider" data-slide="next"><span class="glyphicon glyphicon-chevron-right"></span></a>
+ </div>
+
+ <div class="benefit-row row">
+  <div class="col-sm-4"><span class="glyphicon glyphicon-ok-circle"></span><b> Sản phẩm chính hãng</b><p>Thông tin rõ ràng, nguồn gốc minh bạch</p></div>
+  <div class="col-sm-4"><span class="glyphicon glyphicon-send"></span><b> Giao hàng toàn quốc</b><p>Đóng gói cẩn thận, hỗ trợ nhanh chóng</p></div>
+  <div class="col-sm-4"><span class="glyphicon glyphicon-headphones"></span><b> Tư vấn tận tâm</b><p>Chọn nhạc cụ phù hợp nhu cầu</p></div>
+ </div>
+
+ <div class="row main-content">
+  <aside class="col-sm-4 col-md-3">
+   <div class="panel panel-default category-panel"><div class="panel-heading"><b>DANH MỤC NHẠC CỤ</b></div>
+    <div class="list-group"><a class="list-group-item" href="#products">Guitar <span class="badge">12</span></a><a class="list-group-item" href="#products">Piano & Keyboard <span class="badge">8</span></a><a class="list-group-item" href="#products">Trống & Percussion <span class="badge">6</span></a><a class="list-group-item" href="#products">Ukulele <span class="badge">9</span></a><a class="list-group-item" href="#products">Phụ kiện âm nhạc <span class="badge">20</span></a></div>
+   </div>
+   <div class="panel panel-default"><div class="panel-heading"><b>HỖ TRỢ KHÁCH HÀNG</b></div><div class="panel-body"><p><span class="glyphicon glyphicon-earphone"></span> 1900 1234</p><p><span class="glyphicon glyphicon-time"></span> 8:00 – 21:00 mỗi ngày</p><p>Liên hệ để được tư vấn chọn nhạc cụ.</p></div></div>
+  </aside>
+
+  <main class="col-sm-8 col-md-9" id="products">
+   <div class="section-heading"><h2>SẢN PHẨM NỔI BẬT</h2><p>Chọn nhạc cụ phù hợp với phong cách của bạn</p></div>
+   <div class="row" id="product-list">
+    <div class="col-sm-6 col-md-4 product-item" data-name="Guitar Acoustic Yamaha F310">
+     <div class="thumbnail product-card">
+      <div class="product-image-wrap"><span class="discount-tag">-15%</span><span class="product-label">Best Seller</span><a href="product.html"><img src="https://images.unsplash.com/photo-1550291652-6ea9114a47b1?auto=format&fit=crop&w=700&q=85" alt="Guitar Yamaha F310"></a></div>
+      <div class="caption"><h4><a href="product.html">Guitar Acoustic Yamaha F310</a></h4><p class="product-desc">Âm thanh cân bằng, phù hợp người mới bắt đầu.</p><p class="price">3.290.000₫ <del>3.870.000₫</del></p>
+       <div class="stock-line"><span>Còn hàng</span><span>75%</span></div><div class="progress"><div class="progress-bar progress-bar-success" style="width:75%"></div></div>
+       <input class="rating rating-loading" value="4.8" data-size="xs" data-display-only="true" data-show-clear="false" data-show-caption="false">
+       <button class="btn btn-warning btn-block add-cart" data-id="guitar">Thêm vào giỏ</button>
+      </div>
+     </div>
+    </div>
+    <div class="col-sm-6 col-md-4 product-item" data-name="Piano điện Casio CDP-S110">
+     <div class="thumbnail product-card">
+      <div class="product-image-wrap"><span class="discount-tag">-10%</span><span class="product-label label-new">New</span><a href="product.html"><img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=700&q=85" alt="Piano điện"></a></div>
+      <div class="caption"><h4><a href="product.html">Piano điện Casio CDP-S110</a></h4><p class="product-desc">Thiết kế gọn nhẹ, bàn phím cảm ứng lực.</p><p class="price">10.800.000₫ <del>12.000.000₫</del></p>
+       <div class="stock-line"><span>Sắp hết hàng</span><span>25%</span></div><div class="progress"><div class="progress-bar progress-bar-warning" style="width:25%"></div></div>
+       <input class="rating rating-loading" value="4.6" data-size="xs" data-display-only="true" data-show-clear="false" data-show-caption="false">
+       <button class="btn btn-warning btn-block add-cart" data-id="piano">Thêm vào giỏ</button>
+      </div>
+     </div>
+    </div>
+    <div class="col-sm-6 col-md-4 product-item" data-name="Trống điện tử Yamaha DTX402K">
+     <div class="thumbnail product-card">
+      <div class="product-image-wrap"><span class="discount-tag">-8%</span><span class="product-label">Best Seller</span><a href="product.html"><img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=700&q=85" alt="Bộ trống"></a></div>
+      <div class="caption"><h4><a href="product.html">Trống điện tử Yamaha DTX402K</a></h4><p class="product-desc">Bộ trống luyện tập đa dạng âm sắc.</p><p class="price">12.880.000₫ <del>14.000.000₫</del></p>
+       <div class="stock-line"><span>Còn hàng</span><span>60%</span></div><div class="progress"><div class="progress-bar progress-bar-success" style="width:60%"></div></div>
+       <input class="rating rating-loading" value="4.7" data-size="xs" data-display-only="true" data-show-clear="false" data-show-caption="false">
+       <button class="btn btn-warning btn-block add-cart" data-id="drum">Thêm vào giỏ</button>
+      </div>
+     </div>
+    </div>
+    <div class="col-sm-6 col-md-4 product-item" data-name="Ukulele Concert Kala">
+     <div class="thumbnail product-card">
+      <div class="product-image-wrap"><span class="discount-tag">-12%</span><span class="product-label label-new">New</span><a href="product.html"><img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=700&q=85" alt="Ukulele"></a></div>
+      <div class="caption"><h4><a href="product.html">Ukulele Concert Kala</a></h4><p class="product-desc">Nhỏ gọn, dễ chơi, phù hợp mang theo.</p><p class="price">1.490.000₫ <del>1.690.000₫</del></p>
+       <div class="stock-line"><span>Còn hàng</span><span>85%</span></div><div class="progress"><div class="progress-bar progress-bar-success" style="width:85%"></div></div>
+       <input class="rating rating-loading" value="4.5" data-size="xs" data-display-only="true" data-show-clear="false" data-show-caption="false">
+       <button class="btn btn-warning btn-block add-cart" data-id="ukulele">Thêm vào giỏ</button>
+      </div>
+     </div>
+    </div>
+    <div class="col-sm-6 col-md-4 product-item" data-name="Amplifier Marshall MG10">
+     <div class="thumbnail product-card">
+      <div class="product-image-wrap"><span class="discount-tag">-5%</span><span class="product-label">Best Seller</span><a href="product.html"><img src="https://images.unsplash.com/photo-1593078166035-9c5b6d7f0c5c?auto=format&fit=crop&w=700&q=85" alt="Amplifier"></a></div>
+      <div class="caption"><h4><a href="product.html">Amplifier Marshall MG10</a></h4><p class="product-desc">Âm thanh mạnh mẽ cho luyện tập tại nhà.</p><p class="price">2.850.000₫ <del>3.000.000₫</del></p>
+       <div class="stock-line"><span>Sắp hết hàng</span><span>18%</span></div><div class="progress"><div class="progress-bar progress-bar-danger" style="width:18%"></div></div>
+       <input class="rating rating-loading" value="4.4" data-size="xs" data-display-only="true" data-show-clear="false" data-show-caption="false">
+       <button class="btn btn-warning btn-block add-cart" data-id="amp">Thêm vào giỏ</button>
+      </div>
+     </div>
+    </div>
+    <div class="col-sm-6 col-md-4 product-item" data-name="Tai nghe Audio-Technica ATH-M20x">
+     <div class="thumbnail product-card">
+      <div class="product-image-wrap"><span class="discount-tag">-10%</span><span class="product-label label-new">New</span><a href="product.html"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85" alt="Tai nghe"></a></div>
+      <div class="caption"><h4><a href="product.html">Tai nghe Audio-Technica ATH-M20x</a></h4><p class="product-desc">Tai nghe kiểm âm, âm thanh chi tiết.</p><p class="price">1.790.000₫ <del>1.990.000₫</del></p>
+       <div class="stock-line"><span>Còn hàng</span><span>90%</span></div><div class="progress"><div class="progress-bar progress-bar-success" style="width:90%"></div></div>
+       <input class="rating rating-loading" value="4.9" data-size="xs" data-display-only="true" data-show-clear="false" data-show-caption="false">
+       <button class="btn btn-warning btn-block add-cart" data-id="headphone">Thêm vào giỏ</button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+ </div>
+ <section class="about-section" id="about"><h2>VỀ MUSIC HOUSE</h2><p>MUSIC HOUSE mang đến các dòng nhạc cụ và phụ kiện dành cho người yêu âm nhạc – từ người mới bắt đầu đến người chơi chuyên nghiệp.</p></section>
+</div>
+<footer><div class="container"><div class="row"><div class="col-sm-6"><h3>MUSIC HOUSE</h3><p>Khơi nguồn cảm hứng – Kết nối đam mê.</p></div><div class="col-sm-6 text-right"><p>Hotline: 1900 1234</p><p>Email: support@musichouse.vn</p></div></div><p class="copyright">© 2026 MUSIC HOUSE. HOÀNG NGUYỄN LAN HÀ.</p></div></footer>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/kartik-v/bootstrap-star-rating@4.1.2/js/star-rating.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

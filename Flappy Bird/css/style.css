@@ -1,0 +1,70 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0; min-height: 100vh; padding: 24px 12px;
+    background: linear-gradient(135deg, #16345a, #0c766e);
+    font-family: Arial, Helvetica, sans-serif; color: #17324d;
+}
+.page { width: 100%; text-align: center; }
+h1 { color: #fff; margin: 0 0 16px; letter-spacing: 3px; }
+#container {
+    position: relative; width: 350px; height: 480px; max-width: 94vw;
+    margin: 0 auto; overflow: hidden; border: 4px solid #fff;
+    border-radius: 12px; background: url('../sprites/bg.svg') center / cover;
+    box-shadow: 0 16px 38px #0005;
+}
+#bird {
+    position: absolute; width: 54px; height: 42px; left: 15%; top: 40%;
+    z-index: 5; background: url('../sprites/bird.svg') center / contain no-repeat;
+    transform-origin: center; pointer-events: none;
+}
+.pole {
+    position: absolute; width: 62px; right: -70px;
+    background: linear-gradient(90deg,#147d39,#62d15a 45%,#16843b);
+    border: 2px solid #10572a; border-radius: 4px;
+}
+#pole_1 { top: 0; border-top: 0; }
+#pole_2 { bottom: 0; border-bottom: 0; }
+.pole::after {
+    content: ""; position: absolute; left: -6px; width: 70px; height: 18px;
+    background: linear-gradient(90deg,#126c31,#6cdb62 45%,#147537);
+    border: 2px solid #10572a; border-radius: 3px;
+}
+#pole_1::after { bottom: -1px; }
+#pole_2::after { top: -1px; }
+#level {
+    position: absolute; z-index: 8; top: 10px; left: 10px;
+    padding: 7px 10px; border-radius: 8px; background: #ffffffd9;
+    font-size: 14px; font-weight: 800;
+}
+#score {
+    position: absolute; z-index: 7; top: 8px; left: 0; width: 100%;
+    text-align: center; font-size: 48px; font-weight: 900;
+    color: #fff; -webkit-text-stroke: 1px #426174; text-shadow: 0 2px 3px #345;
+    pointer-events: none;
+}
+#best_score {
+    position: absolute; z-index: 8; right: 10px; bottom: 9px;
+    color: #21435a; font-size: 12px; font-weight: 800;
+}
+#message {
+    display: none; position: absolute; z-index: 10; top: 34%; left: 7%;
+    width: 86%; padding: 18px 12px; border-radius: 14px;
+    background: #ffffffed; box-shadow: 0 5px 18px #0003;
+}
+#message h2 { margin: 0 0 8px; font-size: 24px; }
+#message p { margin: 0; line-height: 1.5; font-size: 14px; }
+button {
+    border: 0; border-radius: 999px; padding: 13px 24px;
+    color: #282016; background: #ffbf32; font-size: 16px;
+    font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #c98517;
+}
+button:hover { filter: brightness(1.06); }
+#play_btn {
+    position: absolute; z-index: 12; top: 56%; left: 50%;
+    transform: translate(-50%,-50%); white-space: nowrap;
+}
+#restart_btn { display: none; margin: 14px auto 0; }
+.guide { color: #fff; font-size: 13px; line-height: 1.5; }
+@media (max-width: 390px) {
+    #container { height: min(480px, 125vw); }
+}
