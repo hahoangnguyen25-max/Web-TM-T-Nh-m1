@@ -1,0 +1,173 @@
+(function () {
+  const STORAGE_KEY = 'epack.marketplace.v1.users';
+  const VOUCHER_STATE_KEY = 'epack.marketplace.v1.voucherState';
+  const SESSION_KEY = 'epack.marketplace.v1.authSession';
+  const RETURN_KEY = 'epack.marketplace.v1.authReturnTo';
+  const MAX_USERS = 8;
+  const seedUsers = [
+    { id: 'member-customer-1', username: 'brand.demo@epack.vn', fullName: 'Cà Phê Mộc', email: 'brand.demo@epack.vn', phone: '0901234567', role: 'Customer', createdAt: '2026-12-01T09:00:00.000Z' },
+    { id: 'member-supplier-1', username: 'xuongin.saigon@epack.vn', fullName: 'Xưởng In Tân Bình', email: 'xuongin.saigon@epack.vn', phone: '0907654321', role: 'Supplier', businessInfo: { strengths: 'Hộp giấy, Túi giấy', monthlyCapacity: 50000 }, createdAt: '2026-12-02T09:00:00.000Z' },
+    { id: 'member-customer-2', username: 'linh@example.vn', fullName: 'Linh Nguyễn', email: 'linh@example.vn', phone: '0912345678', role: 'Customer', createdAt: '2026-12-03T09:00:00.000Z' },
+    { id: 'member-supplier-2', username: 'xuong.dongnai@example.vn', fullName: 'Bao Bì Đồng Nai', email: 'xuong.dongnai@example.vn', phone: '0987654321', role: 'Supplier', businessInfo: { strengths: 'Hộp quà, Bao bì thực phẩm', monthlyCapacity: 30000 }, createdAt: '2026-12-04T09:00:00.000Z' }
+  ];
+
+  function readUsers() {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (raw === null) {
+      writeUsers(seedUsers);
+      return seedUsers.map(user => ({ ...user, businessInfo: user.businessInfo ? { ...user.businessInfo } : undefined }));
+    }
+    const users = JSON.parse(raw);
+    if (!Array.isArray(users) || users.length > MAX_USERS || users.some(user => !user.id || !['Customer', 'Supplier'].includes(user.role))) {
+      throw new Error('Dữ liệu thành viên trong Mock DB không hợp lệ.');
+    }
+    return users;
+  }
+
+  function writeUsers(users) {
+    if (!Array.isArray(users) || users.length > MAX_USERS) throw new Error('Không thể lưu thêm tài khoản vào Mock DB.');
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+    window.dispatchEvent(new CustomEvent('epack:users-change', { detail: { users } }));
+  }
+
+  function readVoucherState() {
+    const raw = window.localStorage.getItem(VOUCHER_STATE_KEY);
+    if (raw === null) return {};
+    const state = JSON.parse(raw);
+    if (!state || typeof state !== 'object' || Array.isArray(state)) {
+      throw new Error('Dữ liệu lượt dùng voucher trong Mock DB không hợp lệ.');
+    }
+    return state;
+  }
+
+  function getVoucherUsage(code, userId) {
+    const campaignState = readVoucherState()[String(code).toUpperCase()];
+    return Number(campaignState?.usages?.[String(userId)] || 0);
+  }
+
+  function getVoucherStartDate(code, initialStartDate) {
+    const normalizedCode = String(code).toUpperCase();
+    const state = readVoucherState();
+    const campaignState = state[normalizedCode] || {};
+    if (!campaignState.startsAt) {
+      campaignState.startsAt = initialStartDate;
+      state[normalizedCode] = campaignState;
+      window.localStorage.setItem(VOUCHER_STATE_KEY, JSON.stringify(state));
+    }
+    return campaignState.startsAt;
+  }
+
+  function getVoucherRemaining(code, initialQuantity) {
+    const campaignState = readVoucherState()[String(code).toUpperCase()];
+    return campaignState && campaignState.remainingQuantity !== undefined
+      ? Number(campaignState.remainingQuantity)
+      : Number(initialQuantity);
+  }
+
+  function consumeVoucherUsage(code, userId, initialQuantity, maxPerUser) {
+    const normalizedCode = String(code).toUpperCase();
+    const normalizedUserId = String(userId);
+    const state = readVoucherState();
+    const campaignState = state[normalizedCode] || {
+      remainingQuantity: Number(initialQuantity),
+      usages: {}
+    };
+    if (campaignState.remainingQuantity === undefined) campaignState.remainingQuantity = Number(initialQuantity);
+    if (!campaignState.usages) campaignState.usages = {};
+    const usageCount = Number(campaignState.usages[normalizedUserId] || 0);
+    if (campaignState.remainingQuantity <= 0) throw new Error('Voucher đã hết lượt phát hành.');
+    if (usageCount >= Number(maxPerUser)) throw new Error('Bạn đã sử dụng hết số lượt của voucher này.');
+    campaignState.remainingQuantity -= 1;
+    campaignState.usages[normalizedUserId] = usageCount + 1;
+    state[normalizedCode] = campaignState;
+    window.localStorage.setItem(VOUCHER_STATE_KEY, JSON.stringify(state));
+    window.dispatchEvent(new CustomEvent('epack:voucher-usage-change', { detail: { code: normalizedCode, userId: normalizedUserId } }));
+    return campaignState.remainingQuantity;
+  }
+
+  function getUsers() {
+    try {
+      return readUsers();
+    } catch (error) {
+      console.error('E-PACK: Không thể đọc Mock DB tài khoản.', error);
+      throw error;
+    }
+  }
+
+  function createUser(input) {
+    const users = getUsers();
+    window.EPackAuthRules.validateRegistration(input, users);
+    const user = {
+      id: `member-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      username: String(input.email).trim(),
+      fullName: String(input.fullName).trim(),
+      email: String(input.email).trim(),
+      phone: String(input.phone).trim(),
+      password: String(input.password),
+      role: input.role,
+      ...(input.role === 'Supplier' ? { businessInfo: { strengths: String(input.businessInfo.strengths).trim() } } : {}),
+      createdAt: new Date().toISOString()
+    };
+    writeUsers([...users, user]);
+    return user;
+  }
+
+  function updateUser(id, changes) {
+    const users = getUsers();
+    const index = users.findIndex(user => user.id === id);
+    if (index < 0) throw new Error('Không tìm thấy thành viên cần cập nhật.');
+    const updated = { ...users[index], ...changes };
+    if (updated.role !== 'Supplier') delete updated.businessInfo;
+    users[index] = updated;
+    writeUsers(users);
+    return updated;
+  }
+
+  function deleteUser(id) {
+    const users = getUsers();
+    const remaining = users.filter(user => user.id !== id);
+    if (remaining.length === users.length) throw new Error('Không tìm thấy thành viên cần xóa.');
+    writeUsers(remaining);
+    if (getSession()?.id === id) clearSession();
+  }
+
+  function saveSession(user) {
+    window.localStorage.setItem(SESSION_KEY, JSON.stringify({ id: user.id, role: user.role }));
+    window.dispatchEvent(new CustomEvent('epack:auth-change'));
+  }
+
+  function getSession() {
+    const raw = window.localStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const session = JSON.parse(raw);
+    if (session.id === 'admin' && session.role === 'Admin') {
+      return { id: 'admin', username: 'admin', fullName: 'Quản trị viên E-PACK', email: 'admin', role: 'Admin' };
+    }
+    const user = getUsers().find(item => item.id === session.id && item.role === session.role);
+    if (!user) {
+      clearSession();
+      return null;
+    }
+    return user;
+  }
+
+  function clearSession() {
+    window.localStorage.removeItem(SESSION_KEY);
+    window.dispatchEvent(new CustomEvent('epack:auth-change'));
+  }
+
+  function setReturnTo(value) {
+    if (value) window.sessionStorage.setItem(RETURN_KEY, value);
+  }
+
+  function consumeReturnTo() {
+    const value = window.sessionStorage.getItem(RETURN_KEY);
+    window.sessionStorage.removeItem(RETURN_KEY);
+    return value;
+  }
+
+  window.EPackMockDb = {
+    MAX_USERS, getUsers, createUser, updateUser, deleteUser, saveSession, getSession, clearSession, setReturnTo, consumeReturnTo,
+    getVoucherUsage, getVoucherStartDate, getVoucherRemaining, consumeVoucherUsage
+  };
+})();
